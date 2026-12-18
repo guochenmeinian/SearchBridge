@@ -16,4 +16,3 @@ This repo contains the paper (under revision for camera ready version).
   ```
   TBD
   ```
-# SearchBridge
