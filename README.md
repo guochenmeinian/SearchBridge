@@ -4,7 +4,7 @@
 
 This repo contains the paper (under revision for camera ready version).
 
-![SearchBridge architecture](docs/assets/WebSearchArc.png)
+![SearchBridge architecture](assets/WebSearchArc.png)
 
 ## **📰 News**
 
