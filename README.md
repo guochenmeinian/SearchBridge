@@ -1,14 +1,27 @@
-# **SearchBridge: Adaptive Web Search Invocation for Intent-Based Conversational Assistants**
+<div align="center">
 
-**When should conversational assistants search the web, and who should decide?**
+<img src="assets/searchbridge.svg" width="96" alt="SearchBridge">
 
-SearchBridge frames web search invocation as an intent routing problem, so the search policy can be trained independently of the response model.
+# SearchBridge
+
+**When should conversational assistants search the web, and who should decide?**<br>
+SearchBridge rethinks web search invocation as an intent routing problem, enabling independently trainable search decisions while balancing retrieval accuracy, latency, and cost.
 
 [![Paper PDF](assets/paper.svg)](SearchBridge.pdf) ![EACL 2027](assets/eacl.svg) [![Stars](https://img.shields.io/github/stars/guochenmeinian/SearchBridge?style=social)](https://github.com/guochenmeinian/SearchBridge) [![Last commit](https://img.shields.io/github/last-commit/guochenmeinian/SearchBridge)](https://github.com/guochenmeinian/SearchBridge/commits/main) [![PRs welcome](assets/prs.svg)](https://github.com/guochenmeinian/SearchBridge/pulls)
 
----
+**[📄 Paper](SearchBridge.pdf)** · **[🧩 Architecture](#how-searchbridge-works)** · **[📊 Results](#training-and-results)**
 
-## Why move the search decision upstream?
+</div>
+
+> **SearchBridge: Adaptive Web Search Invocation for Intent-Based Conversational Assistants**<br>
+> Chenmeinian Guo and Miaoyuan Shi · *EACL 2027 (Industry Track)*
+
+## **📰 News**
+
+- The camera-ready version is in preparation.
+- 🎉 Our paper has been conditionally accepted to the **EACL 2027 Industry Track Conference**.
+
+## 🧭 Why move the search decision upstream?
 
 **A fast median can hide long pauses.** In a voice conversation, a few seconds of silence can leave someone wondering whether the robot heard them. On 587 turns that needed no web search, the cloud API completed half its responses within **1.27 seconds**, yet **one in ten took about 4.14 seconds or longer** (P90). In paired replay, avoiding an unnecessary search saved 3.74 seconds on average.
 
@@ -49,11 +62,6 @@ Compared with the deployed system, the final router caught more necessary search
 | Responses completed within 2 seconds | 80.4% | **88.6%** |
 
 Routing metrics cover 1,290 turns from real product conversations. Latency metrics cover the 587 turns labeled as requiring no search and exclude intent model inference. See [Tables 1 and 4 in the paper](SearchBridge.pdf).
-
-## **📰 News**
-
-- The camera-ready version is in preparation.
-- 🎉 Our paper has been conditionally accepted to the **EACL 2027 Industry Track Conference**.
 
 ## **Citation**
 

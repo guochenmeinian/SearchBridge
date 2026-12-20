@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" width="112" height="112">
+  <title>SearchBridge — a person considering a web search</title>
+  <path fill="#555C48" d="M60 49C45 51 38 33 49 24C47 14 56 7 65 8C74 -2 91 3 95 14C108 15 113 33 104 42C101 53 89 56 81 51C74 57 65 57 60 49Z"/>
+  <path fill="#FAF5E6" d="M61 45C49 48 43 33 53 26C51 15 60 10 67 12C75 2 90 7 92 18C104 17 109 33 100 40C98 50 88 52 81 46C75 53 66 52 61 45Z"/>
+  <circle cx="72" cy="26" r="14" fill="#505744"/>
+  <circle cx="72" cy="26" r="11.5" fill="#DFE4CF"/>
+  <ellipse cx="72" cy="26" rx="6.5" ry="13" fill="#505744"/>
+  <ellipse cx="72" cy="26" rx="4.2" ry="11.5" fill="#DFE4CF"/>
+  <path fill="#505744" d="M60 21Q72 24 84 21V19Q72 22 60 19ZM60 31Q72 28 84 31V33Q72 30 60 33Z"/>
+  <circle cx="85" cy="31" r="10" fill="#FAF5E6"/>
+  <path fill="#505744" d="M88 36L91 33L98 40A2.2 2.2 0 0 1 95 43Z"/>
+  <circle cx="85" cy="31" r="8.5" fill="#505744"/>
+  <circle cx="85" cy="31" r="5.5" fill="#EAB87F"/>
+  <circle cx="54" cy="57" r="3.7" fill="#929A7D"/>
+  <circle cx="47" cy="62" r="2" fill="#929A7D"/>
+  <path d="M19 77L22 62L35 50L38 59L42 64L38 66Q39 74 31 72L30 82Z" fill="#D4A27C"/>
+  <path d="M20 68C12 65 8 57 12 49C9 43 17 38 23 39C29 33 43 37 41 46C39 50 33 51 29 51L27 59C23 54 19 59 23 63Z" fill="#535747"/>
+  <path d="M5 106L6 96Q7 81 19 74L33 79Q46 83 46 106Z" fill="#808966"/>
+  <path d="M19 72L32 80L31 91L15 77Z" fill="#F3EAD7"/>
+  <path d="M30 97L44 77L43 72L36 70Q33 68 36 67L47 68L51 77L43 103Z" fill="#D4A27C"/>
+  <path d="M15 106H42Q46 106 47 101L50 91L36 85L30 95H19L16 86Z" fill="#A2AC89"/>
+  <path d="M16 86L20 94H30L36 85L31 97H18Z" fill="#535D44"/>
+</svg>
