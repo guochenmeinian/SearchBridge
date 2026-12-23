@@ -1,71 +1,60 @@
-<div align="center">
-
-<img src="assets/searchbridge.svg" width="96" alt="SearchBridge">
+![SearchBridge](assets/searchbridge.svg)
 
 # SearchBridge
 
-**When should conversational assistants search the web, and who should decide?**<br>
+**When should conversational assistants search the web, and who should decide?**  
+
 SearchBridge rethinks web search invocation as an intent routing problem, enabling independently trainable search decisions while balancing retrieval accuracy, latency, and cost.
 
 [![Paper PDF](assets/paper.svg)](SearchBridge.pdf) ![EACL 2027](assets/eacl.svg) [![Stars](https://img.shields.io/github/stars/guochenmeinian/SearchBridge?style=social)](https://github.com/guochenmeinian/SearchBridge) [![Last commit](https://img.shields.io/github/last-commit/guochenmeinian/SearchBridge)](https://github.com/guochenmeinian/SearchBridge/commits/main) [![PRs welcome](assets/prs.svg)](https://github.com/guochenmeinian/SearchBridge/pulls)
 
-**[📄 Paper](SearchBridge.pdf)** · **[🧩 Architecture](#how-searchbridge-works)** · **[📊 Results](#training-and-results)**
+**[📄 Paper](SearchBridge.pdf)** · **[🧩 Architecture](#how-searchbridge-works)** · **[📊 Results](#results)**
 
-</div>
+> **SearchBridge: Adaptive Web Search Invocation for Intent-Based Conversational Assistants**  
+>
+> Chenmeinian Guo and Miaoyuan Shi · *EACL 2027 Industry Track*
 
-> **SearchBridge: Adaptive Web Search Invocation for Intent-Based Conversational Assistants**<br>
-> Chenmeinian Guo and Miaoyuan Shi · *EACL 2027 (Industry Track)*
+## 📰 News
 
-## **📰 News**
+🎉 SearchBridge was conditionally accepted to the **EACL 2027 Industry Track**. We’ve submitted the [camera-ready paper](SearchBridge.pdf).
 
-- The camera-ready version is in preparation.
-- 🎉 Our paper has been conditionally accepted to the **EACL 2027 Industry Track Conference**.
+## Why native web search breaks down in voice assistants
 
-## 🧭 Why move the search decision upstream?
+In spoken interaction, tail latency matters far more than averages—a few seconds of silence makes a user wonder whether the robot heard them. Leaving search invocation to a hosted dialogue model’s native web search creates three production problems:
 
-**A fast median can hide long pauses.** In a voice conversation, a few seconds of silence can leave someone wondering whether the robot heard them. On 587 turns that needed no web search, the cloud API completed half its responses within **1.27 seconds**, yet **one in ten took about 4.14 seconds or longer** (P90). In paired replay, avoiding an unnecessary search saved 3.74 seconds on average.
-
-**Even identical inputs could lead to different search decisions.** In a separate consistency check, we ran the same set of requests through the cloud API eight times. Every pair of runs disagreed on whether to search on at least **12.6% of turns**. The same question could get a quick reply on one attempt and trigger a slow lookup on the next.
-
-Moving the decision into the intent router lets us inspect and train the search policy separately from the dialogue model. This makes it easier to distinguish a routing error from poor search results or a misreading of the evidence.
+- **Painful tail latency:** On turns that needed *no* search, median API latency looked fine (`1.27 s`), but **p90 spiked to `4.14 s`**—every unnecessary search added **3.74 s** on average.
+- **Unstable and inaccurate routing:** On 1,290 real-product turns, native routing achieved **81.40%** accuracy with a **10.56%** over-search rate. Worse, across 8 repeated runs on the *exact same* dialogue histories ($T=0.9$), any two runs disagreed on **114–154 decisions** (~9%–12% flip rate).
+- **No ownership or flywheel:** When one black-box API call jointly handles search invocation, safety rules, persona, and response generation, failures are hard to attribute, prompts interfere with each other, and routing errors cannot be systematically mined to improve the system.
 
 ## How SearchBridge works
 
-Every turn already passes through an intent model that routes requests to tools such as memory and device controls. SearchBridge uses that same model to decide whether to enable web search on the **Converse** branch. The **Search Gate** below adds no extra model call. The cloud model still handles search execution and writes the reply.
+SearchBridge **decouples web search invocation from response generation** and merges it into the intent router that already runs on every request—adding **zero extra model calls**.
 
-![SearchBridge architecture](assets/WebSearchArc.png)
+![SearchBridge routes each spoken request through the intent router, then enables or skips web search before the response model replies.](assets/Orbit-Green.png)
 
-### One conversation, three possible follow-ups
+1. **Context-aware routing at zero extra hop**  
+   The intent router checks whether the turn needs *new external evidence*, has *sufficient query conditions*, and is *permitted by policy*. For example, right after giving tomorrow’s Beijing forecast:
+   - **“What about air quality?”** → **Search** (needs fresh info, location is clear)
+   - **“Should I bring a jacket?”** → **No-Search · Answer** (answerable from existing context)
+   - **“What about back home?”** → **No-Search · Clarify** (missing city — ask first instead of searching blindly)
 
-Suppose the assistant has just given tomorrow’s forecast for Beijing. Each follow-up starts from that same conversation history.
+2. **Lower latency & higher response quality via separated paths**  
+   - **No-Search path:** Web search is disabled completely (cutting p90 latency by **45.9%**), and the prompt focuses purely on conversational continuity, empathy, and persona.
+   - **Search path:** Web search is enabled with a focused instruction prioritizing factual accuracy and evidence grounding.  
+   Separating the two lets factual lookup and companion chat be tuned independently without hurting each other.
 
-| What the user asks | Search Gate | What the assistant does |
-| --- | --- | --- |
-| “What about the air quality tomorrow?” | On | Looks up a new forecast using Beijing from the conversation. |
-| “Should I bring a light jacket then?” | Off | Uses the forecast it just gave to suggest what to wear. |
-| “What about back home tomorrow?” | Off | Asks which city “back home” refers to before searching. |
+3. **Explicit attribution & data flywheel**  
+   Because every search decision is logged as a structured router action, false positives and false negatives can be audited directly, expanded via schema-guided multi-turn synthesis, and fed back into **SFT + DPO** to continuously sharpen the router—**without touching the downstream dialogue model**.
 
-The router needs to judge both **whether the answer requires new information** and **whether the conversation provides enough detail to search**. With search off, the response model can still choose between answering and asking a clarifying question.
+## Results
 
-### Training and results
+Evaluated on **1,290 real-product turns** from 26 beta-test households (243 turns for blinded human evaluation; 587 gold No-Search turns for paired latency replay):
 
-We generated conversations across 12 domains, varying the follow-up while keeping the dialogue history fixed. Supervised fine-tuning (SFT) produced a cautious router that missed too many useful searches. Direct preference optimization (DPO) on 760 preference pairs across product functions, including 150 for web search, raised search recall from **63.87% to 79.80%**, with some increase in unnecessary searches.
-
-Compared with the deployed system, the final router caught more necessary searches while making fewer unnecessary ones.
-
-| Metric | Native routing | SearchBridge (SFT + DPO) |
+| Metric | Production baseline | SearchBridge |
 | --- | ---: | ---: |
-| Search decision accuracy | 81.40% | **85.81%** |
-| Search recall | 74.68% | **79.80%** |
-| Unnecessary search rate | 10.56% | **6.47%** |
-| P90 response API latency | 4.135 s | **2.237 s** |
-| Responses completed within 2 seconds | 80.4% | **88.6%** |
-
-Routing metrics cover 1,290 turns from real product conversations. Latency metrics cover the 587 turns labeled as requiring no search and exclude intent model inference. See [Tables 1 and 4 in the paper](SearchBridge.pdf).
-
-## **Citation**
-
-- If this list or the taxonomy helps your work, please cite:
-  ```
-  TBD
-  ```
+| Search decision accuracy (1,290 turns) | 81.40% | **85.81%** |
+| Over-search rate (587 No-Search turns) | 10.56% | **6.47%** |
+| Run-to-run decision flips (1,290 turns) | 114–154 | **≤ 9** |
+| P90 API latency on No-Search turns | 4.14 s | **2.24 s (−45.9%)** |
+| Responses within 2 s (No-Search turns) | 80.4% | **88.6%** |
+| Human-rated dialogue utility (5-point scale) | 3.60 | **3.91** |
