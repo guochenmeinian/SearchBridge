@@ -1,17 +1,20 @@
-![SearchBridge](assets/searchbridge.svg)
+<div align="center">
+
+<img src="assets/searchbridge.svg" width="96" alt="SearchBridge">
 
 # SearchBridge
 
-**When should conversational assistants search the web, and who should decide?**  
-
-SearchBridge rethinks web search invocation as an intent routing problem, enabling independently trainable search decisions while balancing retrieval accuracy, latency, and cost.
+**When should conversational assistants search the web, and who should decide?**<br>
+SearchBridge rethinks web search invocation as an intent routing problem,<br>
+enabling independently trainable search decisions while balancing retrieval accuracy, latency, and cost.
 
 [![Paper PDF](assets/paper.svg)](SearchBridge.pdf) ![EACL 2027](assets/eacl.svg) [![Stars](https://img.shields.io/github/stars/guochenmeinian/SearchBridge?style=social)](https://github.com/guochenmeinian/SearchBridge) [![Last commit](https://img.shields.io/github/last-commit/guochenmeinian/SearchBridge)](https://github.com/guochenmeinian/SearchBridge/commits/main) [![PRs welcome](assets/prs.svg)](https://github.com/guochenmeinian/SearchBridge/pulls)
 
 **[📄 Paper](SearchBridge.pdf)** · **[🧩 Architecture](#how-searchbridge-works)** · **[📊 Results](#results)**
 
-> **SearchBridge: Adaptive Web Search Invocation for Intent-Based Conversational Assistants**  
->
+</div>
+
+> **SearchBridge: Adaptive Web Search Invocation for Intent-Based Conversational Assistants**<br>
 > Chenmeinian Guo and Miaoyuan Shi · *EACL 2027 Industry Track*
 
 ## 📰 News
